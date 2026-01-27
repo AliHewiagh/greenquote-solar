@@ -1,0 +1,12 @@
+{
+  "name": "greenquote",
+  "version": "1.0.0",
+  "description": "GreenQuote - Solar financing pre-qualification platform",
+  "private": true,
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}
