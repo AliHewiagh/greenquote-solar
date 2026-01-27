@@ -1,7 +1,6 @@
-export enum Role {
-  USER = 'USER',
-  ADMIN = 'ADMIN',
-}
+import { Role } from '@prisma/client';
+
+export { Role } from '@prisma/client';
 
 export interface JwtPayload {
   sub: string;
