@@ -1,3 +1,2 @@
-// Decorators will be added in Phase 2 (Auth implementation)
-// - @CurrentUser() decorator
-// - @Roles() decorator
+export * from './current-user.decorator';
+export * from './roles.decorator';
