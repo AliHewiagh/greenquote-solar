@@ -6,6 +6,8 @@ import { APP_GUARD } from '@nestjs/core';
 import configuration from './config/configuration';
 import { DatabaseModule } from './database';
 import { HealthModule } from './modules/health';
+import { AuthModule } from './modules/auth';
+import { UsersModule } from './modules/users';
 
 @Module({
   imports: [
@@ -28,8 +30,8 @@ import { HealthModule } from './modules/health';
 
     // Feature modules
     HealthModule,
-    // AuthModule,      // Phase 2
-    // UsersModule,     // Phase 2
+    AuthModule,
+    UsersModule,
     // QuotesModule,    // Phase 2
     // PricingModule,   // Phase 2
   ],
