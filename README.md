@@ -270,7 +270,6 @@ pnpm test:cov       # Coverage report
 
 - **Cloud Run**: Containerized, auto-scaling, pay-per-use
 - **Cloud SQL**: Managed PostgreSQL
-- **Cloud Build**: CI/CD pipeline
 
 ### CI/CD Pipeline
 
