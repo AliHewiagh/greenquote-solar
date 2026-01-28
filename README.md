@@ -261,7 +261,7 @@ pnpm test:cov       # Coverage report
 1. **E2E Tests**: Playwright tests for critical flows
 2. **Rate Limiting**: Protect API from abuse
 3. **Refresh Tokens**: Better session management
-4. **PDF Export**: Download quotes as PDF
+4. **Database Indexes & Pagination**: Add indexes on frequently queried fields (userId, createdAt) and cursor-based pagination for better performance at scale
 5. **CI/CD Pipeline**: GitHub Actions for automated deployment
 
 ## Deployment Recommendations
