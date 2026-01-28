@@ -15,15 +15,31 @@ export function LoginForm() {
   const { login } = useAuth();
 
   const {
-    register,
+    register: registerField,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
   });
 
+  // Clear error when user starts typing
+  const clearError = () => {
+    if (error) setError(null);
+  };
+
+  // Wrap register to add onChange handler
+  const register = (name: keyof LoginFormData) => {
+    const field = registerField(name);
+    return {
+      ...field,
+      onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+        clearError();
+        field.onChange(e);
+      },
+    };
+  };
+
   const onSubmit = async (data: LoginFormData) => {
-    setError(null);
     try {
       await login(data);
     } catch (err) {
