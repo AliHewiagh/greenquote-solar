@@ -48,19 +48,22 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 # Copy package files
 COPY package.json pnpm-lock.yaml ./
 
-# Install production dependencies only
+# Install production dependencies as root (before switching user)
 RUN pnpm install --frozen-lockfile --prod
 
 # Copy built application
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
-COPY --from=builder /app/next.config.ts ./
+COPY --from=builder /app/next.config.mjs ./
 
-# Change ownership to non-root user
+# Set consistent pnpm store location and change ownership
 RUN chown -R nextjs:nodejs /app
 
 # Switch to non-root user
 USER nextjs
+
+# Set pnpm store to user directory to avoid store mismatch
+ENV PNPM_HOME=/home/nextjs/.local/share/pnpm
 
 # Expose port
 EXPOSE 3000
@@ -73,5 +76,5 @@ ENV PORT=3000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider http://localhost:3000 || exit 1
 
-# Start application
-CMD ["pnpm", "start"]
+# Start application using node directly (avoids pnpm store issues)
+CMD ["node", "node_modules/next/dist/bin/next", "start"]

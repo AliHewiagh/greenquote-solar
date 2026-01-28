@@ -1,14 +1,12 @@
-version: '3.8'
-
 services:
   # PostgreSQL Database
   db:
     image: postgres:16-alpine
     container_name: greenquote-db
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: greenquote
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Database password required}
+      POSTGRES_DB: ${POSTGRES_DB:-greenquote}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -30,9 +28,9 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=4000
-      - DATABASE_URL=postgresql://postgres:postgres@db:5432/greenquote?schema=public
-      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
-      - JWT_EXPIRES_IN=7d
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?Database password required}@db:5432/${POSTGRES_DB:-greenquote}?schema=public
+      - JWT_SECRET=${JWT_SECRET:?JWT secret required}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7d}
     ports:
       - "4000:4000"
     depends_on:
@@ -53,11 +51,11 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        - NEXT_PUBLIC_API_URL=http://localhost:4000/api
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:4000/api}
     container_name: greenquote-web
     environment:
       - NODE_ENV=production
-      - NEXT_PUBLIC_API_URL=http://localhost:4000/api
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:4000/api}
     ports:
       - "3000:3000"
     depends_on:

@@ -5,6 +5,9 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 
+# Install OpenSSL for Prisma
+RUN apk add --no-cache openssl
+
 # Install pnpm
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
@@ -31,8 +34,8 @@ FROM node:22-alpine AS production
 
 WORKDIR /app
 
-# Install netcat for database health check
-RUN apk add --no-cache netcat-openbsd
+# Install OpenSSL for Prisma and netcat for database health check
+RUN apk add --no-cache openssl netcat-openbsd
 
 # Install pnpm
 RUN corepack enable && corepack prepare pnpm@latest --activate
@@ -40,13 +43,17 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 # Copy package files
 COPY package.json pnpm-lock.yaml ./
 
+# Copy Prisma schema (needed for generate)
+COPY --from=builder /app/prisma ./prisma
+
 # Install production dependencies only
 RUN pnpm install --frozen-lockfile --prod
 
-# Copy built application and Prisma client
+# Generate Prisma client in production stage
+RUN pnpm prisma generate
+
+# Copy built application
 COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder /app/prisma ./prisma
 
 # Copy entrypoint script
 COPY docker-entrypoint.sh ./

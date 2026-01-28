@@ -14,10 +14,10 @@ echo "✅ Database is ready"
 echo "📦 Running database migrations..."
 npx prisma migrate deploy
 
-# Run seed (only if database is empty)
+# Run seed using compiled JS (ts-node not available in production)
 echo "🌱 Seeding database..."
-npx prisma db seed || echo "Seeding skipped (may already exist)"
+node dist/prisma/seed.js || echo "Seeding skipped (may already exist)"
 
 # Start the application
 echo "🎉 Starting application..."
-exec node dist/main.js
+exec node dist/src/main.js
