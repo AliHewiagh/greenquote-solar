@@ -1,6 +1,6 @@
-import Link from 'next/link';
-import { Sun, Zap, Shield, TrendingDown } from 'lucide-react';
-import { Button } from '@/components/ui';
+import Link from "next/link";
+import { Sun, Zap, Shield, TrendingDown } from "lucide-react";
+import { Button } from "@/components/ui";
 
 // Server Component - no 'use client' needed for static content
 export default function HomePage() {
@@ -15,11 +15,15 @@ export default function HomePage() {
             </h1>
             <p className="mt-6 text-xl text-green-100">
               Get pre-qualified for solar panel financing in minutes. Compare
-              rates, see your monthly payments, and start saving on energy costs.
+              rates, see your monthly payments, and start saving on energy
+              costs.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/register">
-                <Button size="lg" className="w-full sm:w-auto bg-white text-green-700 hover:bg-green-50">
+                <Button
+                  size="lg"
+                  className="w-full sm:w-auto bg-white text-green-700 hover:bg-green-50"
+                >
                   Get Started Free
                 </Button>
               </Link>
@@ -27,7 +31,7 @@ export default function HomePage() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto border-white text-white hover:bg-green-700"
+                  className="w-full sm:w-auto text-white bg-green-700"
                 >
                   Sign In
                 </Button>
@@ -81,7 +85,8 @@ export default function HomePage() {
             Ready to Start Saving?
           </h2>
           <p className="mt-4 text-lg text-gray-600">
-            Create your free account and get your personalized solar financing quote today.
+            Create your free account and get your personalized solar financing
+            quote today.
           </p>
           <div className="mt-8">
             <Link href="/register">
