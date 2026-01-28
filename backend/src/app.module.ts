@@ -9,6 +9,7 @@ import { HealthModule } from './modules/health';
 import { AuthModule } from './modules/auth';
 import { UsersModule } from './modules/users';
 import { PricingModule } from './modules/pricing';
+import { QuotesModule } from './modules/quotes';
 
 @Module({
   imports: [
@@ -34,7 +35,7 @@ import { PricingModule } from './modules/pricing';
     AuthModule,
     UsersModule,
     PricingModule,
-    // QuotesModule,    // Phase 2D
+    QuotesModule,
   ],
   providers: [
     {
